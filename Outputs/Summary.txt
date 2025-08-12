@@ -1,0 +1,79 @@
+
+Weather Data EDA - Summary Report
+----------------------------------
+
+1. Data Source:
+   - Dataset: Daily Weather Data (40 years)
+   - Format: Excel (.xlsx)
+   - Columns: Station, Date, MaxT, MinT, RH1, RH2, Wind, Rain, SSH, Evap, Radiation, FAO56_ET, Lat, Lon, Cum_Rain, Year, Month
+
+2. Data Loading:
+   - Initial dataset shape: (14853, 17)
+
+3. Data Cleaning:
+   - Missing Values:
+       * 'Radiation' missing values filled with column mean.
+       * Remaining missing values: 
+         {'Station': 0, 'Date': 0, 'MaxT': 0, 'MinT': 0, 'RH1': 0, 'RH2': 0, 'Wind': 0, 'Rain': 0, 'SSH': 0, 'Evap': 0, 'Radiation': 0, 'FAO56_ET': 0, 'Lat': 0, 'Lon': 0, 'Cum_Rain': 0, 'Year': 0, 'Month': 0}
+   - Duplicates:
+       * Found 0 duplicate rows (removed if any).
+   - Data Type Checks:
+       * {'Station': dtype('O'), 'Date': dtype('<M8[ns]'), 'MaxT': dtype('float64'), 'MinT': dtype('float64'), 'RH1': dtype('int64'), 'RH2': dtype('float64'), 'Wind': dtype('float64'), 'Rain': dtype('float64'), 'SSH': dtype('float64'), 'Evap': dtype('float64'), 'Radiation': dtype('float64'), 'FAO56_ET': dtype('float64'), 'Lat': dtype('float64'), 'Lon': dtype('float64'), 'Cum_Rain': dtype('float64'), 'Year': dtype('int32'), 'Month': dtype('int32')}
+   - Outlier/Strange Value Review:
+       * Summary statistics:
+                               Date          MaxT          MinT           RH1           RH2          Wind          Rain           SSH          Evap     Radiation      FAO56_ET           Lat           Lon      Cum_Rain          Year         Month
+count                14853  14853.000000  14853.000000  14853.000000  14853.000000  14853.000000  14853.000000  14853.000000  14853.000000  14853.000000  14853.000000  14853.000000  1.485300e+04  14853.000000  14853.000000  14853.000000
+mean   1998-05-02 00:00:00     32.055807     19.568720     81.586481     43.550549      8.692278      2.460378      7.457052      6.420043     17.877027      4.808901     17.508409  7.827230e+01    386.065347   1997.835723      6.490271
+min    1978-01-01 00:00:00     16.500000      4.500000     17.000000      6.300000      0.200000      0.000000      0.000000      0.000000      0.800000      0.400000     17.508409  7.827230e+01      0.000000   1978.000000      1.000000
+25%    1988-03-02 00:00:00     29.000000     16.500000     75.000000     28.000000      5.200000      0.000000      5.500000      4.200000     15.500000      3.500000     17.508409  7.827230e+01     29.600000   1988.000000      4.000000
+50%    1998-05-02 00:00:00     31.000000     21.000000     87.000000     40.000000      7.600000      0.000000      8.800000      5.600000     18.200000      4.400000     17.508409  7.827230e+01    225.400000   1998.000000      6.000000
+75%    2008-07-01 00:00:00     35.000000     22.600000     93.000000     57.000000     11.200000      0.000000     10.100000      8.300000     21.100000      5.900000     17.508409  7.827230e+01    687.700000   2008.000000      9.000000
+max    2018-08-31 00:00:00     43.500000     30.600000    100.000000    100.000000     56.000000    263.600000     12.400000     19.700000     28.300000     13.600000     17.508409  7.827230e+01   1520.400000   2018.000000     12.000000
+std                    NaN      4.115165      4.504939     15.055169     19.613665      4.795461      9.346085      3.341868      3.132334      4.507960      1.816996      0.000000  1.421133e-14    398.752032     11.740584      3.442399
+
+4. Univariate Analysis:
+   - See figures in Outputs/figures/
+
+5. Figures:
+   - Histograms + KDE and Boxplots saved for:
+     Wind, Rain, Radiation
+
+6. Next Steps:
+
+   - Explore bivariate/multivariate relationships saved for:
+     MaxT,MinT,RH1,RH2
+
+   - Analyze seasonal trends (yearly, monthly).
+
+     ***** Month vs Temperature *****
+      : The temperature of January to May is increasing where May is the Highest in a year where December is the lowest. 
+
+     ***** Year vs Temperature *****
+      : The lowest average temperature in year 2000 and the highest ever in the 2018. 
+
+   - Correlation analysis between features.
+
+      : To plotting the correlation with heatmap, we required:-
+       --> Only numeric column required
+       --> It lies between -1 to 1.
+       --> A seaborn Library.
+       --> Heatmap function
+       --> A numreic correlation matrix means heatmap required only 2D matrix.
+      : Now we plot the correlation heatmap
+      ***** Month vs Temperature *****
+      --> Our month vs temperature correlation matrix is:
+                        Month  Temperature
+Month        1.000000    -0.289862
+Temperature -0.289862     1.000000
+        --> Here the (-ve) sign means that the "one variable increases, the other tends to decrease". 
+
+      ***** Year vs Temperature *****
+      --> Our Year vs temperature correlation matrix is:
+                         Year  Temperature
+Year         1.000000     0.021323
+Temperature  0.021323     1.000000
+        --> Here the (+ve) sign means that the "As one variable increases, the other tends to increase". 
+
+----------------------------------
+Project by: Rupak Kumar
+Date: 2025-08-12
